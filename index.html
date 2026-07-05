@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập Chọn Động Từ Thì Hiện Tại Đơn</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #1a3a5f;
+            border-left: 5px solid #0056b3;
+            padding-left: 12px;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        .quiz-list {
+            margin-top: 25px;
+        }
+        .question-item {
+            padding: 15px;
+            border-bottom: 1px solid #eef2f5;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .question-item:last-child { border-bottom: none; }
+        
+        /* Style cho phần chọn đáp án */
+        .options-box {
+            display: inline-block;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 2px 6px;
+            border-radius: 6px;
+            margin: 0 5px;
+        }
+        .option-label {
+            cursor: pointer;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #334155;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+        .option-label:hover {
+            background-color: #e2e8f0;
+        }
+        /* Ẩn radio button thực tế */
+        input[type="radio"] {
+            display: none;
+        }
+        /* Style khi được chọn */
+        input[type="radio"]:checked + .option-label {
+            background-color: #1a3a5f;
+            color: white;
+        }
+        
+        /* Giao diện đúng sai */
+        .correct-selected { background-color: #22c55e !important; color: white !important; }
+        .incorrect-selected { background-color: #ef4444 !important; color: white !important; }
+        .missed-correct { border: 2px dashed #22c55e; color: #166534; padding: 0 6px; border-radius: 4px; font-weight: bold; }
+        
+        .feedback-icon {
+            margin-left: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .txt-correct { color: #22c55e; }
+        .txt-incorrect { color: #ef4444; }
+
+        .btn-container { text-align: center; margin-top: 30px; }
+        button {
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #0056b3;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #004085; }
+        
+        #score-board {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 25px;
+            color: #1a3a5f;
+        }
+        
+        /* Phần giải thích */
+        .explanation-section {
+            margin-top: 35px;
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 4px solid #0056b3;
+            display: none;
+        }
+        .explanation-section h3 { margin-top: 0; color: #1a3a5f; }
+        .exp-item { 
+            padding: 10px 0; 
+            border-bottom: 1px dashed #e2e8f0; 
+            font-size: 15px; 
+            line-height: 1.5;
+        }
+        .exp-item:last-child { border-bottom: none; }
+        .subject-highlight { color: #b45309; font-weight: bold; }
+        .verb-highlight { color: #166534; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Chọn đáp án đúng (Thì Hiện tại đơn)</h2>
+    
+    <form id="quiz-form">
+        <div class="quiz-list">
+            <!-- Câu 1 -->
+            <div class="question-item" id="q1">
+                1. <b>I</b> 
+                <div class="options-box">
+                    <input type="radio" name="g1" id="q1_1" value="go"><label class="option-label" for="q1_1">go</label> /
+                    <input type="radio" name="g1" id="q1_2" value="goes"><label class="option-label" for="q1_2">goes</label>
+                </div> to school today.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 2 -->
+            <div class="question-item" id="q2">
+                2. Your sister 
+                <div class="options-box">
+                    <input type="radio" name="g2" id="q2_1" value="look"><label class="option-label" for="q2_1">look</label> /
+                    <input type="radio" name="g2" id="q2_2" value="looks"><label class="option-label" for="q2_2">looks</label>
+                </div> pretty.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 3 -->
+            <div class="question-item" id="q3">
+                3. We often 
+                <div class="options-box">
+                    <input type="radio" name="g3" id="q3_1" value="eat"><label class="option-label" for="q3_1">eat</label> /
+                    <input type="radio" name="g3" id="q3_2" value="eats"><label class="option-label" for="q3_2">eats</label>
+                </div> dinner in the dining room.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 4 -->
+            <div class="question-item" id="q4">
+                4. They 
+                <div class="options-box">
+                    <input type="radio" name="g4" id="q4_1" value="like"><label class="option-label" for="q4_1">like</label> /
+                    <input type="radio" name="g4" id="q4_2" value="likes"><label class="option-label" for="q4_2">likes</label>
+                </div> watching TV.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 5 -->
+            <div class="question-item" id="q5">
+                5. Peter and Tom 
+                <div class="options-box">
+                    <input type="radio" name="g5" id="q5_1" value="read"><label class="option-label" for="q5_1">read</label> /
+                    <input type="radio" name="g5" id="q5_2" value="reads"><label class="option-label" for="q5_2">reads</label>
+                </div> books in the library.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 6 -->
+            <div class="question-item" id="q6">
+                6. Mr. Lam 
+                <div class="options-box">
+                    <input type="radio" name="g6" id="q6_1" value="work"><label class="option-label" for="q6_1">work</label> /
+                    <input type="radio" name="g6" id="q6_2" value="works"><label class="option-label" for="q6_2">works</label>
+                </div> at school.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 7 -->
+            <div class="question-item" id="q7">
+                7. She 
+                <div class="options-box">
+                    <input type="radio" name="g7" id="q7_1" value="wear"><label class="option-label" for="q7_1">wear</label> /
+                    <input type="radio" name="g7" id="q7_2" value="wears"><label class="option-label" for="q7_2">wears</label>
+                </div> a new dress.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 8 -->
+            <div class="question-item" id="q8">
+                8. The students 
+                <div class="options-box">
+                    <input type="radio" name="g8" id="q8_1" value="learn"><label class="option-label" for="q8_1">learn</label> /
+                    <input type="radio" name="g8" id="q8_2" value="learns"><label class="option-label" for="q8_2">learns</label>
+                </div> English.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 9 -->
+            <div class="question-item" id="q9">
+                9. We 
+                <div class="options-box">
+                    <input type="radio" name="g9" id="q9_1" value="dance"><label class="option-label" for="q9_1">dance</label> /
+                    <input type="radio" name="g9" id="q9_2" value="dances"><label class="option-label" for="q9_2">dances</label>
+                </div> at the party.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 10 -->
+            <div class="question-item" id="q10">
+                10. Sandra 
+                <div class="options-box">
+                    <input type="radio" name="g10" id="q10_1" value="listen"><label class="option-label" for="q10_1">listen</label> /
+                    <input type="radio" name="g10" id="q10_2" value="listens"><label class="option-label" for="q10_2">listens</label>
+                </div> to music.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 11 -->
+            <div class="question-item" id="q11">
+                11. My brother 
+                <div class="options-box">
+                    <input type="radio" name="g11" id="q11_1" value="ride"><label class="option-label" for="q11_1">ride</label> /
+                    <input type="radio" name="g11" id="q11_2" value="rides"><label class="option-label" for="q11_2">rides</label>
+                </div> his bike at the park.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 12 -->
+            <div class="question-item" id="q12">
+                12. My mother 
+                <div class="options-box">
+                    <input type="radio" name="g12" id="q12_1" value="teach"><label class="option-label" for="q12_1">teach</label> /
+                    <input type="radio" name="g12" id="q12_2" value="teaches"><label class="option-label" for="q12_2">teaches</label>
+                </div> in a primary school.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 13 -->
+            <div class="question-item" id="q13">
+                13. My students 
+                <div class="options-box">
+                    <input type="radio" name="g13" id="q13_1" value="love"><label class="option-label" for="q13_1">love</label> /
+                    <input type="radio" name="g13" id="q13_2" value="loves"><label class="option-label" for="q13_2">loves</label>
+                </div> English.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 14 -->
+            <div class="question-item" id="q14">
+                14. His big sister 
+                <div class="options-box">
+                    <input type="radio" name="g14" id="q14_1" value="do"><label class="option-label" for="q14_1">do</label> /
+                    <input type="radio" name="g14" id="q14_2" value="does"><label class="option-label" for="q14_2">does</label>
+                </div> homework in the evenings.
+                <span class="feedback-icon"></span>
+            </div>
+
+            <!-- Câu 15 -->
+            <div class="question-item" id="q15">
+                15. I 
+                <div class="options-box">
+                    <input type="radio" name="g15" id="q15_1" value="have"><label class="option-label" for="q15_1">have</label> /
+                    <input type="radio" name="g15" id="q15_2" value="has"><label class="option-label" for="q15_2">has</label>
+                </div> a big house.
+                <span class="feedback-icon"></span>
+            </div>
+        </div>
+        
+        <div class="btn-container">
+            <button type="button" onclick="gradeQuiz()">Nộp bài & Xem giải thích</button>
+        </div>
+    </form>
+
+    <div id="score-board"></div>
+
+    <!-- Khung hiển thị giải thích chi tiết -->
+    <div id="explanation" class="explanation-section">
+        <h3>Giải thích chi tiết đáp án:</h3>
+        <div id="explanation-content"></div>
+    </div>
+</div>
+
+<script>
+    const answerKey = {
+        g1: { correct: "go", sub: "I", rule: "Chủ ngữ là đại từ ngôi thứ nhất số ít 'I' -> động từ giữ nguyên thể (V-bare)." },
+        g2: { correct: "looks", sub: "Your sister", rule: "Chủ ngữ là số ít (Chị/em gái của bạn) tương đương với 'She' -> động từ thêm '-s'." },
+        g3: { correct: "eat", sub: "We", rule: "Chủ ngữ là ngôi thứ nhất số nhiều 'We' -> động từ giữ nguyên thể." },
+        g4: { correct: "like", sub: "They", rule: "Chủ ngữ là ngôi thứ ba số nhiều 'They' -> động từ giữ nguyên thể." },
+        g5: { correct: "read", sub: "Peter and Tom", rule: "Chủ ngữ gồm 2 người (số nhiều) -> động từ giữ nguyên thể." },
+        g6: { correct: "works", sub: "Mr. Lam", rule: "Chủ ngữ là danh từ riêng số ít tương đương với 'He' -> động từ thêm '-s'." },
+        g7: { correct: "wears", sub: "She", rule: "Chủ ngữ là đại từ ngôi thứ ba số ít 'She' -> động từ thêm '-s'." },
+        g8: { correct: "learn", sub: "The students", rule: "Chủ ngữ là danh từ số nhiều (có đuôi '-s') -> động từ giữ nguyên thể." },
+        g9: { correct: "dance", sub: "We", rule: "Chủ ngữ là ngôi thứ nhất số nhiều 'We' -> động từ giữ nguyên thể." },
+        g10: { correct: "listens", sub: "Sandra", rule: "Chủ ngữ là tên riêng số ít tương đương với 'She' -> động từ thêm '-s'." },
+        g11: { correct: "rides", sub: "My brother", rule: "Chủ ngữ là số ít (Anh/em trai tôi) tương đương với 'He' -> động từ thêm '-s'." },
+        g12: { correct: "teaches", sub: "My mother", rule: "Chủ ngữ là số ít (Mẹ tôi) tương đương với 'She', động từ tận cùng bằng '-ch' -> thêm '-es'." },
+        g13: { correct: "love", sub: "My students", rule: "Chủ ngữ là danh từ số nhiều -> động từ giữ nguyên thể." },
+        g14: { correct: "does", sub: "His big sister", rule: "Chủ ngữ là số ít tương đương với 'She', động từ tận cùng bằng '-o' -> thêm '-es'." },
+        g15: { correct: "have", sub: "I", rule: "Chủ ngữ là 'I' -> dùng động từ nguyên mẫu bất quy tắc dạng 'have'." }
+    };
+
+    function gradeQuiz() {
+        let score = 0;
+        let total = 15;
+        let expHTML = "";
+
+        // Reset các class cũ trước khi chấm lại
+        document.querySelectorAll('.option-label').forEach(label => {
+            label.className = "option-label";
+        });
+        document.querySelectorAll('.missed-correct').forEach(span => {
+            span.className = "";
+        });
+
+        for (let i = 1; i <= total; i++) {
+            let groupName = "g" + i;
+            let radios = document.getElementsByName(groupName);
+            let selectedValue = "";
+            let selectedRadio = null;
+            let correctRadio = null;
+
+            // Tìm radio được chọn và radio đáp án đúng
+            radios.forEach(radio => {
+                if (radio.checked) {
+                    selectedValue = radio.value;
+                    selectedRadio = radio;
+                }
+                if (radio.value === answerKey[groupName].correct) {
+                    correctRadio = radio;
+                }
+            });
+
+            let questionEl = document.getElementById("q" + i);
+            let iconEl = questionEl.querySelector('.feedback-icon');
+
+            if (selectedValue === answerKey[groupName].correct) {
+                score++;
+                // Tô màu xanh nhãn được chọn đúng
+                let label = questionEl.querySelector(`label[for="${selectedRadio.id}"]`);
+                label.classList.add("correct-selected");
+                iconEl.innerHTML = "✓";
+                iconEl.className = "feedback-icon txt-correct";
+            } else {
+                // Nếu chọn sai
+                if (selectedRadio) {
+                    let label = questionEl.querySelector(`label[for="${selectedRadio.id}"]`);
+                    label.classList.add("incorrect-selected");
+                }
+                // Đánh dấu viền đáp án đúng bị bỏ lỡ
+                let correctLabel = questionEl.querySelector(`label[for="${correctRadio.id}"]`);
+                correctLabel.classList.add("missed-correct");
+                
+                iconEl.innerHTML = "✗";
+                iconEl.className = "feedback-icon txt-incorrect";
+            }
+
+            // Xây dựng phần nội dung giải thích
+            expHTML += `<div class="exp-item">
+                <b>Câu ${i}:</b> Chủ ngữ: <span class="subject-highlight">${answerKey[groupName].sub}</span> 
+                ➔ Chọn đáp án: <span class="verb-highlight">${answerKey[groupName].correct}</span>.
+                <br><small style="color:#555;"><i>Quy tắc: ${answerKey[groupName].rule}</i></small>
+            </div>`;
+        }
+
+        // Hiển thị tổng số điểm
+        document.getElementById('score-board').innerHTML = `Kết quả của bạn: ${score} / ${total} câu đúng!`;
+        
+        // Hiển thị phần giải thích
+        document.getElementById('explanation-content').innerHTML = expHTML;
+        document.getElementById('explanation').style.display = 'block';
+        
+        // Cuộn xuống phần kết quả
+        document.getElementById('score-board').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
